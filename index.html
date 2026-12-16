@@ -903,6 +903,84 @@
         align-items: center;
       }
     }
+
+    /* Intro text */
+    .intro-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .intro-text strong {
+      color: var(--text);
+    }
+
+    /* Member-only gate */
+    .lock-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .lock-icon {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .lock-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .lock-text {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .verify-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .verify-form {
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .member-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: var(--green);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -918,10 +996,10 @@
       </a>
       <nav class="nav-strip" aria-label="주요 메뉴">
         <a href="#about" class="nav-pill active">조합 소개</a>
-        <a href="#notices" class="nav-pill">주요 소식</a>
-        <a href="#agenda" class="nav-pill">핵심 과제</a>
+        <a href="#greeting" class="nav-pill">인사말</a>
         <a href="#join" class="nav-pill">가입신청서</a>
         <a href="#office" class="nav-pill">사무소</a>
+        <a href="#members" class="nav-pill">조합원 메뉴</a>
       </nav>
     </div>
   </header>
@@ -946,33 +1024,79 @@
       </div>
     </section>
 
-    <!-- Quick Highlights -->
-    <section class="quick-grid" aria-label="조합 현황 요약">
-      <div class="stat-card">
-        <span class="stat-label">대표자 (위원장)</span>
-        <span class="stat-value">최원호</span>
-        <span class="stat-accent"></span>
+    <!-- 조합 소개 (공개) -->
+    <section id="about" class="card">
+      <div class="section-head">
+        <h2 class="section-title"><span class="title-bar"></span>조합 소개</h2>
+        <span class="section-tag">누구나 열람</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">중점 추진 과제</span>
-        <span class="stat-value">복무·인사제도 개선</span>
-        <span class="stat-accent blue"></span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">주된 사무소</span>
-        <span class="stat-value">충남 논산시</span>
-        <span class="stat-accent gold"></span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">단체 구분</span>
-        <span class="stat-value">비영리법인 (고유번호 등록)</span>
-        <span class="stat-accent"></span>
+      <p class="intro-text">
+        충청남도교육청통합공무원노동조합은 충청남도교육청 소속 지방공무원 모두의 목소리를 하나로 모아
+        불합리한 제도를 바로잡고 실질적인 처우와 근무 여건을 개선하기 위해 활동하는 노동조합입니다.
+        이 홈페이지에서는 <strong>조합 소개·위원장 인사말·온라인 가입신청서 작성·사무소 안내</strong>를 누구나 이용하실 수 있고,
+        <strong>주요 소식·핵심 과제</strong>는 가입신청서 확인·승인을 마친 조합원만 열람하실 수 있습니다.
+      </p>
+      <div class="quick-grid" style="margin-top:14px;" aria-label="조합 현황 요약">
+        <div class="stat-card">
+          <span class="stat-label">대표자 (위원장)</span>
+          <span class="stat-value">최원호</span>
+          <span class="stat-accent"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">중점 추진 과제</span>
+          <span class="stat-value">복무·인사제도 개선</span>
+          <span class="stat-accent blue"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">주된 사무소</span>
+          <span class="stat-value">충남 논산시</span>
+          <span class="stat-accent gold"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">단체 구분</span>
+          <span class="stat-value">비영리법인 (고유번호 등록)</span>
+          <span class="stat-accent"></span>
+        </div>
       </div>
     </section>
 
     <div class="main-grid">
-      <!-- Left Column: Notices & Agenda -->
+      <!-- Left Column: 조합원 전용 (잠금 카드 + 승인 후 주요 소식·핵심 과제) -->
       <div style="display:flex; flex-direction:column; gap:20px; min-width:0;">
+
+        <section id="members" class="card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="title-bar"></span>조합원 전용 메뉴</h2>
+            <span class="section-tag">승인 조합원 전용</span>
+          </div>
+          <div id="memberGate">
+            <div class="lock-box">
+              <div class="lock-icon" aria-hidden="true">🔒</div>
+              <div>
+                <div class="lock-title">조합원 전용 메뉴</div>
+                <p class="lock-text">승인된 조합원 전용 메뉴입니다. 가입신청서 확인·승인 후 아래에서 성명과 연락처를 입력하시면 열람하실 수 있습니다.</p>
+              </div>
+            </div>
+            <form id="verifyForm" class="verify-form" novalidate>
+              <div class="field">
+                <label for="verifyName">성명</label>
+                <input type="text" id="verifyName" placeholder="신청서에 기재한 성명" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="verifyPhone">연락처</label>
+                <input type="tel" id="verifyPhone" placeholder="010-0000-0000" autocomplete="tel">
+              </div>
+              <button type="submit" class="btn btn-primary">조합원 확인</button>
+            </form>
+            <div id="verifyMsg" class="form-msg"></div>
+          </div>
+        </section>
+
+        <div id="memberArea" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="member-bar">
+            <span id="memberBanner"></span>
+            <button type="button" class="btn btn-outline btn-sm" id="memberLogout">승인 해제</button>
+          </div>
 
         <section id="notices" class="card">
           <div class="section-head">
@@ -1038,14 +1162,17 @@
           </div>
         </section>
 
+        </div><!-- /memberArea -->
+
       </div>
 
-      <!-- Right Column: About, Join, Office -->
+      <!-- Right Column: Public (greeting, join, office) -->
       <div style="display:flex; flex-direction:column; gap:20px; min-width:0;">
 
-        <section id="about" class="card">
+        <section id="greeting" class="card">
           <div class="section-head">
             <h2 class="section-title"><span class="title-bar"></span>위원장 인사말</h2>
+            <span class="section-tag">누구나 열람</span>
           </div>
           <div class="greeting-box">
             안녕하십니까.<br>
@@ -1060,11 +1187,12 @@
 
         <section id="join" class="card">
           <div class="section-head">
-            <h2 class="section-title"><span class="title-bar"></span>온라인 개인가입신청서 작성</h2>
-            <span class="section-tag">바로 작성</span>
+            <h2 class="section-title"><span class="title-bar"></span>온라인 가입신청서 작성·제출</h2>
+            <span class="section-tag">누구나 작성</span>
           </div>
           <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">
             가입 구분과 월 납입액을 선택하고 아래 항목을 입력하시면 공식 가입신청서·자동이체 동의서가 바로 완성됩니다.
+            작성 완료 후 제출하시면 위원장 확인·승인을 거쳐 조합원 전용 메뉴를 이용하실 수 있습니다.
           </p>
 
           <form id="applyForm" class="apply-form" novalidate>
@@ -1159,21 +1287,21 @@
             <div id="formMsg" class="form-msg"></div>
 
             <div class="btn-row">
-              <button type="submit" class="btn btn-primary">신청서 작성 완료</button>
+              <button type="submit" class="btn btn-primary">가입신청서 제출</button>
               <a class="btn btn-outline" id="downloadHwpBtn" href="충남교육청통합노조_개인가입신청서.hwp" download="충남교육청통합노조_개인가입신청서.hwp">빈 양식(.hwp) 받기</a>
               <button type="button" class="btn btn-outline" id="openJoinGuide">안내 상세</button>
             </div>
           </form>
 
-          <p style="margin-top:12px; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
-            작성하신 신청서는 서버로 보내지지 않고 이 기기(브라우저) 안에서만 만들어집니다.
-            완성 후 [인쇄 / PDF 저장]으로 출력해 해당 지부장 인편 또는 조합 사무소로 제출해 주세요.
+          <p id="privacyNote" style="margin-top:12px; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+            작성하신 신청서는 위원장 확인을 위해 온라인으로 접수되며, [인쇄 / PDF 저장]으로 출력해 제출하실 수도 있습니다.
           </p>
         </section>
 
         <section id="office" class="card">
           <div class="section-head">
-            <h2 class="section-title"><span class="title-bar"></span>조합 기본 정보</h2>
+            <h2 class="section-title"><span class="title-bar"></span>사무소 안내</h2>
+            <span class="section-tag">누구나 열람</span>
           </div>
           <div class="info-list">
             <div class="info-row">
@@ -1220,6 +1348,10 @@
   </div>
 
   <script>
+    // 구글 Apps Script 웹 앱 배포 URL을 여기에 입력합니다. (예: https://script.google.com/macros/s/.../exec)
+    // 비어 있는 동안에는 온라인 접수·조합원 확인 없이 안내 문구만 표시됩니다.
+    const APPS_SCRIPT_URL = "";
+
     const DETAILS = {
       n1: {
         title: "지방공무원 복무·인사제도 개선 요구안(회의자료) 마련",
@@ -1381,7 +1513,25 @@
         signature_data: hasSigned ? sigCanvas.toDataURL("image/png") : ""
       };
 
-      showFormMsg("신청서가 완성되었습니다. 아래 [인쇄 / PDF 저장] 버튼으로 저장해 해당 지부장 인편 또는 충남 논산시 매죽헌로 1665번길 22로 제출해 주세요.", false);
+      const scriptUrl = APPS_SCRIPT_URL.trim();
+
+      if (scriptUrl) {
+        showFormMsg("가입신청서를 접수하고 있습니다...", false);
+        try {
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (!result || result.ok !== true) throw new Error("submit failed");
+          showFormMsg("가입신청서가 접수되었습니다. 위원장 확인·승인 후 조합원 전용 메뉴를 이용하실 수 있습니다.", false);
+        } catch (err) {
+          showFormMsg("온라인 접수 중 오류가 발생했습니다. 아래 완성된 신청서를 [인쇄 / PDF 저장] 하여 해당 지부장 인편 또는 조합 사무소로 제출해 주세요.", true);
+        }
+      } else {
+        showFormMsg("신청서가 완성되었습니다. 아래 [인쇄 / PDF 저장] 버튼으로 저장해 해당 지부장 인편 또는 충남 논산시 매죽헌로 1665번길 22로 제출해 주세요. (온라인 자동 접수 기능은 준비 중입니다.)", false);
+      }
 
       // Render official preview in modal using safe DOM textContent
       modalTitle.textContent = "완성된 가입신청서 확인";
@@ -1457,6 +1607,95 @@
     modalClose.addEventListener("click", closeModal);
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) closeModal();
+    });
+
+    // 승인된 조합원 전용 메뉴 (성명 + 연락처 확인, sessionStorage 유지)
+    const MEMBER_STORAGE_KEY = "chungnamUnionApprovedMember";
+    const memberGate = document.getElementById("memberGate");
+    const memberArea = document.getElementById("memberArea");
+    const memberBanner = document.getElementById("memberBanner");
+    const verifyForm = document.getElementById("verifyForm");
+    const verifyMsg = document.getElementById("verifyMsg");
+    const privacyNote = document.getElementById("privacyNote");
+
+    if (privacyNote) {
+      privacyNote.textContent = APPS_SCRIPT_URL.trim()
+        ? "작성하신 신청서는 위원장 확인을 위해 구글 시트(충남교육청통합노조_가입신청서_접수대장)로 온라인 접수됩니다. 승인 후 성명과 연락처로 조합원 전용 메뉴를 이용하실 수 있습니다. 필요하면 [인쇄 / PDF 저장]으로 출력해 해당 지부장 인편 또는 조합 사무소로 제출하셔도 됩니다."
+        : "작성하신 신청서는 아직 온라인으로 접수되지 않습니다. 아래 [인쇄 / PDF 저장] 버튼으로 저장해 해당 지부장 인편 또는 충남 논산시 매죽헌로 1665번길 22로 제출해 주세요. (온라인 자동 접수 기능은 준비 중입니다.)";
+    }
+
+    function showVerifyMsg(text, isErr) {
+      verifyMsg.textContent = text;
+      verifyMsg.className = "form-msg " + (isErr ? "err" : "ok");
+    }
+
+    function clearVerifyMsg() {
+      verifyMsg.textContent = "";
+      verifyMsg.className = "form-msg";
+    }
+
+    function openMemberArea(info) {
+      memberGate.classList.add("hidden");
+      memberArea.classList.remove("hidden");
+      const gradeText = info && info.grade ? ` (직급: ${info.grade})` : "";
+      memberBanner.textContent = `${(info && info.name) || ""}님${gradeText}, 조합원 확인이 완료되었습니다. 조합원 전용 메뉴를 이용하실 수 있습니다.`;
+    }
+
+    function closeMemberArea() {
+      memberArea.classList.add("hidden");
+      memberGate.classList.remove("hidden");
+      clearVerifyMsg();
+      verifyForm.reset();
+      try {
+        sessionStorage.removeItem(MEMBER_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    // 이 브라우저 세션 동안 승인 상태 유지
+    try {
+      const saved = sessionStorage.getItem(MEMBER_STORAGE_KEY);
+      if (saved) {
+        const info = JSON.parse(saved);
+        if (info && info.approved) openMemberArea(info);
+      }
+    } catch (err) {}
+
+    document.getElementById("memberLogout").addEventListener("click", closeMemberArea);
+
+    verifyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("verifyName").value.trim();
+      const phone = document.getElementById("verifyPhone").value.trim();
+
+      if (!name || !phone) {
+        showVerifyMsg("성명과 연락처를 모두 입력해 주세요.", true);
+        return;
+      }
+
+      const scriptUrl = APPS_SCRIPT_URL.trim();
+      if (!scriptUrl) {
+        showVerifyMsg("조합원 확인 기능은 아직 준비 중입니다. 승인 확인은 위원장님께 문의해 주세요.", true);
+        return;
+      }
+
+      showVerifyMsg("승인 여부를 확인하고 있습니다...", false);
+      try {
+        const url = scriptUrl + "?action=check&name=" + encodeURIComponent(name) + "&phone=" + encodeURIComponent(phone);
+        const res = await fetch(url, { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok && data.approved) {
+          const info = { approved: true, name: data.name || name, grade: data.grade || "" };
+          try {
+            sessionStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify(info));
+          } catch (err) {}
+          clearVerifyMsg();
+          openMemberArea(info);
+        } else {
+          showVerifyMsg("승인된 조합원 정보를 찾을 수 없습니다. 가입신청서의 성명과 연락처를 확인해 주세요. (가입신청서 확인·승인 후 이용하실 수 있습니다.)", true);
+        }
+      } catch (err) {
+        showVerifyMsg("승인 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", true);
+      }
     });
 
     // Active nav highlight on tap
