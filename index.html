@@ -530,6 +530,79 @@
       font-size: 0.9rem;
     }
 
+    /* Gallery */
+    .gallery-main,
+    .gallery-pair figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .gallery-main img,
+    .gallery-pair img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .gallery-main img {
+      aspect-ratio: 3 / 2;
+    }
+
+    .gallery-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-pair img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-note {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border-left: 4px solid var(--green);
+    }
+
+    .gallery-quote {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    .gallery-quote span {
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    .gallery-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .gallery-quote {
+        color: #8fd8a4;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .gallery-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Info Table */
     .info-list {
       display: flex;
@@ -1084,7 +1157,7 @@
       <p class="intro-text">
         충청남도교육청통합공무원노동조합은 충청남도교육청 소속 지방공무원 모두의 목소리를 하나로 모아
         불합리한 제도를 바로잡고 실질적인 처우와 근무 여건을 개선하기 위해 활동하는 노동조합입니다.
-        이 홈페이지에서는 <strong>조합 소개·위원장 인사말·온라인 가입신청서 작성·사무소 안내</strong>를 누구나 이용하실 수 있고,
+        이 홈페이지에서는 <strong>조합 소개·위원장 인사말·활동 갤러리·온라인 가입신청서 작성·사무소 안내</strong>를 누구나 이용하실 수 있고,
         <strong>주요 소식·핵심 과제</strong>는 가입신청서 확인·승인을 마친 조합원만 열람하실 수 있습니다.
       </p>
       <div class="quick-grid" style="margin-top:14px;" aria-label="조합 현황 요약">
@@ -1214,6 +1287,32 @@
         </section>
 
         </div><!-- /memberArea -->
+
+        <!-- 함께하는 순간 · 활동 갤러리 (누구나 열람) -->
+        <section id="gallery" class="card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="title-bar"></span>함께하는 순간</h2>
+            <span class="section-tag">누구나 열람</span>
+          </div>
+
+          <figure class="gallery-main">
+            <img src="gallery-1.jpg" alt="햇살이 내려앉은 푸른 교정의 아침 풍경" loading="lazy" decoding="async">
+          </figure>
+
+          <div class="gallery-pair">
+            <figure>
+              <img src="gallery-2.jpg" alt="손을 맞잡고 웃으며 함께하는 동료들" loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="gallery-3.jpg" alt="싱그러운 숲길로 이어지는 아침 산책로" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <div class="gallery-note">
+            <p class="gallery-quote">현장과 함께 여는 내일<span>·</span>소통으로 채우는 행복한 일터</p>
+            <p class="gallery-sub">추후 노조 행사·회의 사진이 올라오는 공간입니다.</p>
+          </div>
+        </section>
 
       </div>
 
