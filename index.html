@@ -625,6 +625,57 @@
       color: var(--green);
     }
 
+    .fee-chip.supporter {
+      grid-column: 1 / -1;
+    }
+
+    .consent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .consent-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .consent-item strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .consent-item .consent-text {
+      color: var(--text-muted);
+    }
+
+    .consent-item.missing {
+      color: #b42318;
+    }
+
+    .consent-item.missing strong {
+      color: #b42318;
+    }
+
     .fee-summary {
       margin-top: 10px;
       padding: 11px 13px;
@@ -1191,7 +1242,7 @@
             <span class="section-tag">누구나 작성</span>
           </div>
           <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;">
-            가입 구분과 월 납입액을 선택하고 아래 항목을 입력하시면 공식 가입신청서·자동이체 동의서가 바로 완성됩니다.
+            가입 구분과 월 납입액을 선택하고 아래 항목을 입력하시면 공식 가입신청서·급여 원천징수 동의서가 바로 완성됩니다.
             작성 완료 후 제출하시면 위원장 확인·승인을 거쳐 조합원 전용 메뉴를 이용하실 수 있습니다.
           </p>
 
@@ -1200,7 +1251,7 @@
               <label>가입 구분</label>
               <select id="memberType">
                 <option value="조합원">조합원</option>
-                <option value="후원회원">후원회원 (조합원 기준 준용)</option>
+                <option value="후원회원">후원회원 (월 30,000원)</option>
               </select>
             </div>
 
@@ -1211,6 +1262,7 @@
                 <button type="button" class="fee-chip" data-grade="7급" data-amount="20,000">7급 · 월 20,000원</button>
                 <button type="button" class="fee-chip" data-grade="8급" data-amount="15,000">8급 · 월 15,000원</button>
                 <button type="button" class="fee-chip" data-grade="9급" data-amount="10,000">9급 · 월 10,000원</button>
+                <button type="button" class="fee-chip supporter" data-grade="후원회원" data-amount="30,000">후원회원 · 월 30,000원</button>
               </div>
             </div>
 
@@ -1254,23 +1306,27 @@
               <span class="field-hint">관계법령에 따라 기부금영수증 발행을 위해 수집 가능</span>
             </div>
 
-            <div class="form-row-2">
-              <div class="field">
-                <label for="bankName">출금은행</label>
-                <select id="bankName">
-                  <option value="농협">농협 (자동이체)</option>
-                  <option value="타 은행(본인신청)">타 은행 (본인신청)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="accountNo">계좌번호 *</label>
-                <input type="text" id="accountNo" placeholder="숫자 또는 - 포함 입력" required>
-              </div>
+            <div class="fee-summary" id="feeSummary">
+              월 조합비: 6급 25,000원 · 7급 20,000원 · 8급 15,000원 · 9급 10,000원 · 후원회원 30,000원<br>
+              납부 방법: <strong>매월 급여에서 조합비(후원회비) 원천징수(공제)</strong> · 고유번호: 143-82-80011<br>
+              조합원·후원회원 모두 매월 급여에서 원천징수되며, 별도 계좌이체·자동이체는 필요하지 않습니다.
             </div>
 
-            <div class="fee-summary" id="feeSummary">
-              출금일: <strong>매월 17일</strong> (잔고 부족 시 재출금) · 고유번호: 143-82-80011<br>
-              보내는 곳: 해당 지부장 인편 또는 충남 논산시 매죽헌로 1665번길 22
+            <div class="consent-list" aria-label="필수 동의">
+              <label class="consent-item" id="consentWithholdItem">
+                <input type="checkbox" id="consentWithhold">
+                <span>
+                  <strong>급여 원천징수 동의 (필수)</strong>
+                  <span class="consent-text">본인은 충청남도교육청통합공무원노동조합 규약에 따라 매월 급여에서 위 조합비(후원회비)를 원천징수(공제)하는 것에 동의합니다.</span>
+                </span>
+              </label>
+              <label class="consent-item" id="consentPrivacyItem">
+                <input type="checkbox" id="consentPrivacy">
+                <span>
+                  <strong>개인정보 수집·이용 동의 (필수)</strong>
+                  <span class="consent-text">가입 승인, 조합비 원천징수 처리 및 조합원 안내를 위해 성명·소속·직급·연락처 등 개인정보를 수집·이용하는 것에 동의합니다.</span>
+                </span>
+              </label>
             </div>
 
             <div class="field">
@@ -1278,7 +1334,7 @@
               <div class="sig-wrap">
                 <canvas id="sigCanvas" class="sig-canvas"></canvas>
                 <div class="sig-actions">
-                  <span>위 내용 및 자동이체에 동의합니다</span>
+                  <span>위 내용 및 급여 원천징수에 동의합니다</span>
                   <button type="button" class="sig-clear" id="clearSig">지우기</button>
                 </div>
               </div>
@@ -1367,7 +1423,7 @@
       },
       join: {
         title: "조합원(후원회) 가입 안내",
-        body: "충청남도교육청통합공무원노동조합은 충남교육청 소속 지방공무원 여러분의 참여를 기다립니다.\n\n• 월 조합비 (후원회원은 조합원 기준 준용)\n- 6급: 월 25,000원\n- 7급: 월 20,000원\n- 8급: 월 15,000원\n- 9급: 월 10,000원\n\n• 자동이체 안내\n- 출금일: 매월 17일 (잔고 부족 시 재출금)\n- 출금은행: 농협 (타 은행은 본인 신청)\n\n• 보내는 곳\n- 해당 지부장에게 인편 전달\n- 주소: 충남 논산시 매죽헌로 1665번길 22 충청남도교육청통합공무원노동조합"
+        body: "충청남도교육청통합공무원노동조합은 충남교육청 소속 지방공무원 여러분의 참여를 기다립니다.\n\n• 월 조합비\n- 6급: 월 25,000원\n- 7급: 월 20,000원\n- 8급: 월 15,000원\n- 9급: 월 10,000원\n- 후원회원: 월 30,000원\n\n• 급여 원천징수 안내\n- 조합원·후원회원 모두 매월 급여에서 조합비(후원회비)를 원천징수(공제)합니다.\n- 별도 계좌이체·자동이체는 없습니다.\n- 가입 시 급여 원천징수 동의와 개인정보 수집·이용 동의가 필요합니다.\n\n• 보내는 곳\n- 해당 지부장에게 인편 전달\n- 주소: 충남 논산시 매죽헌로 1665번길 22 충청남도교육청통합공무원노동조합"
       }
     };
 
@@ -1402,14 +1458,42 @@
     let selectedGrade = "6급";
     const monthlyFeeInput = document.getElementById("monthlyFee");
     const applicantGradeInput = document.getElementById("applicantGrade");
+    const memberTypeSelect = document.getElementById("memberType");
+
+    function selectFeeChip(chip, syncMemberType) {
+      document.querySelectorAll(".fee-chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      selectedGrade = chip.dataset.grade;
+      applicantGradeInput.value = selectedGrade;
+      monthlyFeeInput.value = `${chip.dataset.amount}원`;
+      if (syncMemberType) {
+        memberTypeSelect.value = selectedGrade === "후원회원" ? "후원회원" : "조합원";
+      }
+    }
+
     document.querySelectorAll(".fee-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".fee-chip").forEach(c => c.classList.remove("selected"));
-        chip.classList.add("selected");
-        selectedGrade = chip.dataset.grade;
-        applicantGradeInput.value = selectedGrade;
-        monthlyFeeInput.value = `${chip.dataset.amount}원`;
-      });
+      chip.addEventListener("click", () => selectFeeChip(chip, true));
+    });
+
+    memberTypeSelect.addEventListener("change", () => {
+      if (memberTypeSelect.value === "후원회원") {
+        const supporterChip = document.querySelector('.fee-chip[data-grade="후원회원"]');
+        if (supporterChip) selectFeeChip(supporterChip, false);
+      } else if (selectedGrade === "후원회원") {
+        const defaultChip = document.querySelector('.fee-chip[data-grade="6급"]');
+        if (defaultChip) selectFeeChip(defaultChip, false);
+      }
+    });
+
+    function formatPhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 11) return digits.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3");
+      if (digits.length === 10) return digits.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+      return String(raw || "").trim();
+    }
+
+    document.getElementById("applicantPhone").addEventListener("blur", (e) => {
+      e.target.value = formatPhone(e.target.value);
     });
 
     // Signature canvas
@@ -1489,26 +1573,43 @@
       return tr;
     }
 
+    const consentWithhold = document.getElementById("consentWithhold");
+    const consentPrivacy = document.getElementById("consentPrivacy");
+    const consentWithholdItem = document.getElementById("consentWithholdItem");
+    const consentPrivacyItem = document.getElementById("consentPrivacyItem");
+    consentWithhold.addEventListener("change", () => consentWithholdItem.classList.toggle("missing", !consentWithhold.checked));
+    consentPrivacy.addEventListener("change", () => consentPrivacyItem.classList.toggle("missing", !consentPrivacy.checked));
+
     document.getElementById("applyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("applicantName").value.trim();
       const monthlyFee = monthlyFeeInput.value.trim();
-      const accountNo = document.getElementById("accountNo").value.trim();
-      if (!name || !monthlyFee || !accountNo) {
-        showFormMsg("성명, 월 납입액, 계좌번호를 입력해 주세요.", true);
+
+      consentWithholdItem.classList.toggle("missing", !consentWithhold.checked);
+      consentPrivacyItem.classList.toggle("missing", !consentPrivacy.checked);
+
+      if (!name || !monthlyFee) {
+        showFormMsg("성명, 월 납입액을 입력해 주세요.", true);
+        return;
+      }
+      if (!consentWithhold.checked || !consentPrivacy.checked) {
+        const missing = [];
+        if (!consentWithhold.checked) missing.push("급여 원천징수 동의");
+        if (!consentPrivacy.checked) missing.push("개인정보 수집·이용 동의");
+        showFormMsg(`필수 동의 항목(${missing.join(", ")})에 체크해 주세요.", true);
         return;
       }
 
       const payload = {
-        member_type: document.getElementById("memberType").value,
+        member_type: memberTypeSelect.value,
         grade: applicantGradeInput.value.trim() || selectedGrade,
         monthly_fee: monthlyFee,
         name,
         org: document.getElementById("applicantOrg").value.trim(),
-        phone: document.getElementById("applicantPhone").value.trim(),
+        phone: formatPhone(document.getElementById("applicantPhone").value),
         rrn: document.getElementById("applicantRrn").value.trim(),
-        bank: document.getElementById("bankName").value,
-        account_no: accountNo,
+        bank: "급여 원천징수",
+        account_no: "원천징수·개인정보 동의",
         apply_date: applyDateEl.value,
         signature_data: hasSigned ? sigCanvas.toDataURL("image/png") : ""
       };
@@ -1550,7 +1651,7 @@
       t1.appendChild(makeCellRow("기관명 / 대표자", "충청남도교육청통합공무원노동조합 / 최원호"));
       t1.appendChild(makeCellRow("고유번호", "143-82-80011"));
       t1.appendChild(makeCellRow("사업장주소", "충남 논산시 매죽헌로 1665번길 22"));
-      t1.appendChild(makeCellRow("가입 구분 / 직급", `${payload.member_type} (${payload.grade})`));
+      t1.appendChild(makeCellRow("가입 구분 / 직급", payload.member_type === payload.grade ? payload.member_type : `${payload.member_type} (${payload.grade})`));
       t1.appendChild(makeCellRow("월 납입액", payload.monthly_fee));
       sheet.appendChild(t1);
 
@@ -1561,8 +1662,9 @@
       if (payload.org) t2.appendChild(makeCellRow("소속", payload.org));
       if (payload.phone) t2.appendChild(makeCellRow("연락처", payload.phone));
       if (payload.rrn) t2.appendChild(makeCellRow("주민등록번호", payload.rrn));
-      t2.appendChild(makeCellRow("출금은행 / 계좌", `${payload.bank} / ${payload.account_no}`));
-      t2.appendChild(makeCellRow("출금일", "매월 17일 (잔고 부족 시 재출금)"));
+      t2.appendChild(makeCellRow("납부 방법", "매월 급여 원천징수"));
+      t2.appendChild(makeCellRow("원천징수 동의", "동의함"));
+      t2.appendChild(makeCellRow("개인정보 수집·이용 동의", "동의함"));
       t2.appendChild(makeCellRow("신청일", payload.apply_date));
 
       const sigTr = document.createElement("tr");
