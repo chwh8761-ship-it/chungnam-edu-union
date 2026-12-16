@@ -1596,7 +1596,7 @@
         const missing = [];
         if (!consentWithhold.checked) missing.push("급여 원천징수 동의");
         if (!consentPrivacy.checked) missing.push("개인정보 수집·이용 동의");
-        showFormMsg(`필수 동의 항목(${missing.join(", ")})에 체크해 주세요.", true);
+        showFormMsg("필수 동의 항목(" + missing.join(", ") + ")에 체크해 주세요.", true);
         return;
       }
 
