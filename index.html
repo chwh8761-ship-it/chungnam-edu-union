@@ -1422,6 +1422,11 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
+    /* 완성 서류(신청서·동의서) 미리보기는 서식이 잘 보이도록 넓게 */
+    #modalBackdrop.sheet-view .modal-panel {
+      max-width: 720px;
+    }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -2008,7 +2013,7 @@
     }
 
     function closeModal() {
-      backdrop.classList.remove("open");
+      backdrop.classList.remove("open", "sheet-view");
     }
 
     document.querySelectorAll(".notice-item").forEach(btn => {
@@ -2388,12 +2393,13 @@
       title.appendChild(titleSup);
       sheet.appendChild(title);
 
-      const isSupporter = data.member_type === "후원회원";
-      const feeLabel = isSupporter ? "후원회비" : "조합비";
+      /* 서식 고정 기재값 (위원장 지정): 구분=신규, 동의사항=통합노조비, 동의사유 등=조합 가입, 종료=미기재 */
+      const itemName = "통합노조비";
+      const division = "신규";
+      const reason = "조합 가입";
       const birth = data.birth ? formatDotDate(data.birth) : birthFromRrn(data.rrn);
       const amount = formatAmountKR(data.monthly_fee);
       const startDate = formatDotDate(data.apply_date);
-      const reason = `노동조합 ${feeLabel} 납부(급여 원천징수) 신청`;
 
       const table = document.createElement("table");
       table.className = "wh-table";
@@ -2453,8 +2459,8 @@
         const row = document.createElement("tr");
         row.className = "wh-data";
         if (index === 0) {
-          row.appendChild(makeCell({ text: "신규" }));
-          row.appendChild(makeCell({ text: `${UNION_NAME} ${feeLabel}`, cls: "wh-value wh-value-l" }));
+          row.appendChild(makeCell({ text: division }));
+          row.appendChild(makeCell({ text: itemName, cls: "wh-value" }));
           row.appendChild(makeCell({ text: amount, colspan: 2 }));
           row.appendChild(makeCell({ text: startDate, colspan: 2 }));
           row.appendChild(makeCell({ text: "" }));
@@ -2677,11 +2683,12 @@
       const note = document.createElement("p");
       note.className = "sheet-actions-note";
       note.id = "sheetActionNote";
-      note.textContent = `모두 A4 1장씩 저장됩니다. 파일명은 충남교육청통합노조_원천징수동의서_${sanitizeFileName(data.name)}.pdf, ${PDF_FILE_PREFIX}${sanitizeFileName(data.name)}.pdf 입니다. 인쇄 대화상자에서 'PDF로 저장'을 선택해도 됩니다.`;
+      note.dataset.base = `모두 A4 1장씩 저장됩니다. 파일명은 충남교육청통합노조_원천징수동의서_${sanitizeFileName(data.name)}.pdf, ${PDF_FILE_PREFIX}${sanitizeFileName(data.name)}.pdf 입니다. 인쇄 대화상자에서 'PDF로 저장'을 선택해도 됩니다.`;
+      note.textContent = note.dataset.base;
       modalBody.appendChild(note);
 
       if (panel) panel.scrollTop = 0;
-      backdrop.classList.add("open");
+      backdrop.classList.add("open", "sheet-view");
     }
 
     /* CDN 라이브러리(html2canvas + jsPDF) 지연 로딩 · 폴더백 */
@@ -2795,7 +2802,7 @@
     async function saveSheets(btn, data, mode) {
       const note = document.getElementById("sheetActionNote");
       const originalLabel = btn.textContent;
-      const originalNote = note ? note.textContent : "";
+      const baseNote = note ? (note.dataset.base || note.textContent) : "";
       btn.disabled = true;
       btn.textContent = "PDF 만드는 중...";
       try {
@@ -2834,7 +2841,7 @@
 
         if (note) {
           note.classList.remove("err");
-          note.textContent = `${originalNote} (방금 저장: ${pdfFileNameFor(mode, data.name)})`;
+          note.textContent = `${baseNote} (방금 저장: ${pdfFileNameFor(mode, data.name)})`;
         }
         btn.textContent = "✓ PDF 저장 완료";
         setTimeout(() => {
