@@ -1021,12 +1021,12 @@
       color: #b42318;
     }
 
-    /* PDF 저장 순간: A4 폭(794px)으로 판을 넓혀 고해상도 캡처 */
+    /* PDF 저장 순간: A4 비율에 가깝게 폭을 좁혀 판을 채워 캡처 */
     #printArea.pdf-capture {
       position: fixed;
       top: 0;
       left: 0;
-      width: 794px;
+      width: 660px;
       max-width: none;
       z-index: 400;
       background: #ffffff;
@@ -2037,6 +2037,7 @@
     }
 
     function openSheetModal(data, isPreview) {
+      startPdfPreload();
       modalTitle.textContent = isPreview ? "신청서 미리보기 (급여담당자 제출용)" : "완성된 가입신청서 확인";
       modalBody.textContent = "";
       modalBody.appendChild(buildApplicationSheet(data));
@@ -2096,7 +2097,7 @@
           script.onload = null;
           script.onerror = null;
           reject(new Error("timeout"));
-        }, timeoutMs || 10000);
+        }, timeoutMs || 7000);
         script.onload = () => {
           clearTimeout(timer);
           resolve(src);
@@ -2138,6 +2139,17 @@
       return pdfLibsPromise;
     }
 
+    let pdfPreloadStarted = false;
+    function startPdfPreload() {
+      if (pdfPreloadStarted) return;
+      pdfPreloadStarted = true;
+      ensurePdfLibs().catch(() => {});
+    }
+
+    const applyFormEl = document.getElementById("applyForm");
+    applyFormEl.addEventListener("pointerdown", startPdfPreload, { once: true });
+    applyFormEl.addEventListener("focusin", startPdfPreload, { once: true });
+
     async function saveSheetPdf(btn, name) {
       const area = document.getElementById("printArea");
       if (!area) return;
@@ -2156,7 +2168,7 @@
           logging: false,
           scrollX: 0,
           scrollY: 0,
-          windowWidth: 860,
+          windowWidth: 700,
           windowHeight: height + 80
         });
         if (!canvas || !canvas.width || !canvas.height) throw new Error("empty-canvas");
