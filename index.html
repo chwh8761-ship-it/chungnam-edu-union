@@ -2455,14 +2455,14 @@
         if (index === 0) {
           row.appendChild(makeCell({ text: "신규" }));
           row.appendChild(makeCell({ text: `${UNION_NAME} ${feeLabel}`, cls: "wh-value wh-value-l" }));
-          row.appendChild(makeCell({ text: amount }));
+          row.appendChild(makeCell({ text: amount, colspan: 2 }));
           row.appendChild(makeCell({ text: startDate, colspan: 2 }));
           row.appendChild(makeCell({ text: "" }));
           row.appendChild(makeCell({ text: reason, cls: "wh-value wh-value-l" }));
         } else {
           row.appendChild(makeCell({ text: "" }));
           row.appendChild(makeCell({ text: "" }));
-          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: "", colspan: 2 }));
           row.appendChild(makeCell({ text: "", colspan: 2 }));
           row.appendChild(makeCell({ text: "" }));
           row.appendChild(makeCell({ text: "" }));
