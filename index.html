@@ -829,6 +829,41 @@
       color: var(--text-muted);
     }
 
+    /* 주민등록번호 등 비공개 입력란 (가림 + 보기/숨기기 토글) */
+    .secret-input {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .secret-input input {
+      padding-right: 58px;
+    }
+
+    .secret-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 6px 8px;
+      min-width: 44px;
+      cursor: pointer;
+    }
+
+    .secret-toggle:hover,
+    .secret-toggle:focus-visible {
+      color: var(--text);
+      border-color: var(--green);
+    }
+
     .sig-wrap {
       border: 1px dashed var(--border);
       border-radius: 10px;
@@ -965,6 +1000,15 @@
 
     .sheet-table td strong {
       font-weight: 700;
+    }
+
+    .sheet-cell-note {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.68rem;
+      line-height: 1.35;
+      color: #333333;
+      font-weight: 400;
     }
 
     .sheet-consent {
@@ -1863,8 +1907,11 @@
               </div>
               <div class="field">
                 <label for="applicantRrn">주민등록번호 (권장)</label>
-                <input type="text" id="applicantRrn" placeholder="예: 710903-1000000" inputmode="numeric">
-                <span class="field-hint">원천징수 처리·기부금영수증 발행용</span>
+                <div class="secret-input">
+                  <input type="password" id="applicantRrn" placeholder="예: 710903-1000000" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="applicantRrnHint">
+                  <button type="button" class="secret-toggle" id="toggleRrnBtn" aria-label="주민등록번호 보기" aria-pressed="false">보기</button>
+                </div>
+                <span class="field-hint" id="applicantRrnHint">원천징수 처리 · 기부금영수증 발행용으로만 사용 ※ 비공개 처리됨</span>
               </div>
             </div>
 
@@ -2128,6 +2175,17 @@
     });
 
     // Form submit -> save to backend if available + show printable official sheet
+    const rrnInput = document.getElementById("applicantRrn");
+    const toggleRrnBtn = document.getElementById("toggleRrnBtn");
+    toggleRrnBtn.addEventListener("click", () => {
+      const reveal = rrnInput.type === "password";
+      rrnInput.type = reveal ? "text" : "password";
+      toggleRrnBtn.textContent = reveal ? "숨기기" : "보기";
+      toggleRrnBtn.setAttribute("aria-pressed", reveal ? "true" : "false");
+      toggleRrnBtn.setAttribute("aria-label", reveal ? "주민등록번호 숨기기" : "주민등록번호 보기");
+      rrnInput.focus();
+    });
+
     const formMsg = document.getElementById("formMsg");
     function showFormMsg(text, isErr) {
       formMsg.textContent = text;
@@ -2183,6 +2241,12 @@
         } else {
           cell.textContent = text;
         }
+        if (spec.note) {
+          const note = document.createElement("span");
+          note.className = "sheet-cell-note";
+          note.textContent = spec.note;
+          cell.appendChild(note);
+        }
         tr.appendChild(cell);
       });
       return tr;
@@ -2226,7 +2290,11 @@
       ]));
       info.appendChild(makeSheetRow([
         { header: true, text: "주민등록번호" },
-        { text: data.rrn || "미기재 (급여담당자 확인 후 기재)", colspan: 3 }
+        {
+          text: data.rrn || "미기재 (급여담당자 확인 후 기재)",
+          colspan: 3,
+          note: "원천징수 처리 · 기부금영수증 발행용으로만 사용 ※ 비공개 처리됨"
+        }
       ]));
       info.appendChild(makeSheetRow([
         { header: true, text: "소속 기관" }, { text: data.org || "미기재", colspan: 3 }
