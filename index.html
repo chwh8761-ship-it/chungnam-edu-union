@@ -2512,9 +2512,9 @@
         img.src = data.signature_data;
         img.alt = "신청인 자필 서명";
         seal.appendChild(img);
-      } else {
-        seal.textContent = "( 인 )";
+        seal.appendChild(document.createTextNode(" "));
       }
+      seal.appendChild(document.createTextNode("( 인 )"));
       signerLine.appendChild(seal);
       signBlock.appendChild(signerLine);
 
