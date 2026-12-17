@@ -1024,8 +1024,249 @@
       color: #b42318;
     }
 
-    /* PDF 저장 순간: A4 비율에 가깝게 폭을 좁혀 판을 채워 캡처 */
-    #printArea.pdf-capture {
+    /* 완성 서류 탭 (가입신청서 / 원천징수 동의서) */
+    .sheet-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 0 0 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-tab {
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 9px 9px 0 0;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      position: relative;
+      top: 1px;
+    }
+
+    .sheet-tab.active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #333333;
+      top: 0;
+    }
+
+    .sheet-tab-panel {
+      display: none;
+    }
+
+    .sheet-tab-panel.active {
+      display: block;
+    }
+
+    .sheet-tab-panel[data-sheet="withholding"] {
+      overflow-x: auto;
+    }
+
+    /* 원천징수 동의(신규, 변경, 철회)서 — 교육지원청 공식 서식 재현 */
+    .wh-sheet {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #c9cfd4;
+      border-radius: 6px;
+      padding: 22px 22px 16px;
+      min-width: 520px;
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .wh-doc-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+    }
+
+    .wh-sheet h4.wh-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      text-decoration: underline;
+      text-decoration-thickness: 1.4px;
+      text-underline-offset: 5px;
+    }
+
+    .wh-sheet h4.wh-title sup {
+      font-size: 0.6em;
+      letter-spacing: 0;
+      vertical-align: super;
+    }
+
+    table.wh-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+    }
+
+    .wh-table th,
+    .wh-table td {
+      border: 1px solid #333333;
+      padding: 4px 3px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.28;
+      color: #111111;
+      text-align: center;
+      vertical-align: middle;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .wh-table th {
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .wh-table th sup {
+      font-size: 0.62em;
+      vertical-align: super;
+    }
+
+    .wh-table td.wh-vlabel {
+      font-weight: 700;
+      font-size: 0.7rem;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      padding: 3px 0;
+    }
+
+    .wh-table td.wh-value {
+      padding: 5px 6px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .wh-table td.wh-value-l {
+      text-align: left;
+    }
+
+    .wh-table tr.wh-gap td {
+      border-left: 1px solid #333333;
+      border-right: 1px solid #333333;
+      border-top: none;
+      border-bottom: none;
+      height: 5px;
+      padding: 0;
+    }
+
+    .wh-table tr.wh-main-head th {
+      border-top: none;
+    }
+
+    .wh-table tr.wh-data td {
+      height: 28px;
+    }
+
+    .wh-statement {
+      margin: 30px 0 0;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.95;
+      letter-spacing: -0.01em;
+    }
+
+    .wh-statement p {
+      margin: 0;
+    }
+
+    .wh-sign-block {
+      width: 64%;
+      margin: 26px 0 0 auto;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 2.15;
+    }
+
+    .wh-sign-block p {
+      margin: 0;
+    }
+
+    .wh-sign-name {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .wh-seal {
+      display: inline-block;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .wh-seal-img {
+      max-height: 34px;
+      max-width: 90px;
+      vertical-align: middle;
+    }
+
+    .wh-sign-block .wh-seal-note {
+      text-align: right;
+      font-size: 0.71rem;
+      line-height: 1.5;
+    }
+
+    .wh-recipient {
+      margin: 40px 0 0;
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .wh-recipient-note {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 0.69rem;
+      line-height: 1.5;
+      color: #222222;
+    }
+
+    .wh-notes {
+      margin: 30px 0 0;
+      border-top: 3px double #333333;
+    }
+
+    .wh-notes-head {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 5px 0;
+      border-bottom: 1px solid #333333;
+    }
+
+    .wh-notes-body {
+      padding: 8px 4px 7px;
+      font-size: 0.73rem;
+      line-height: 1.8;
+    }
+
+    .wh-notes-body p {
+      margin: 0;
+    }
+
+    .wh-paper-size {
+      margin: 14px 0 0;
+      padding-top: 6px;
+      border-top: 1px solid #333333;
+      text-align: right;
+      font-size: 0.65rem;
+    }
+
+    /* PDF 저장 순간: A4 비율에 가깝게 폭을 고정해 판을 채워 캡처 */
+    .pdf-capture {
       position: fixed;
       top: 0;
       left: 0;
@@ -1034,6 +1275,15 @@
       z-index: 400;
       background: #ffffff;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .wh-sheet.pdf-capture {
+      width: 720px;
+      min-width: 0;
+      border: none;
+      border-radius: 0;
+      padding: 26px 30px 18px;
+      box-shadow: none;
     }
 
     /* A4 1쪽 인쇄 — 모달 안 신청서만 출력 */
@@ -1073,19 +1323,62 @@
       html.printing-sheet .modal-header,
       html.printing-sheet .modal-close,
       html.printing-sheet .btn-row,
+      html.printing-sheet .sheet-tabs,
       html.printing-sheet .sheet-actions-note {
         display: none !important;
       }
       html.printing-sheet .modal-body {
         white-space: normal !important;
       }
-      #printArea {
+      html.printing-sheet .sheet-tab-panel {
+        display: block !important;
+        overflow: visible !important;
+      }
+      html.printing-sheet.print-application .sheet-tab-panel[data-sheet="withholding"] {
+        display: none !important;
+      }
+      html.printing-sheet.print-withholding .sheet-tab-panel[data-sheet="application"] {
+        display: none !important;
+      }
+      html.printing-sheet .print-sheet {
         border: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
+        min-width: 0 !important;
         page-break-inside: avoid;
         break-inside: avoid;
+      }
+      html.printing-sheet .wh-sheet h4.wh-title {
+        font-size: 15pt;
+        margin-bottom: 4mm;
+      }
+      html.printing-sheet .wh-table th,
+      html.printing-sheet .wh-table td {
+        font-size: 9pt;
+        padding: 1.6mm 1.2mm;
+      }
+      html.printing-sheet .wh-table td.wh-vlabel {
+        font-size: 8.5pt;
+      }
+      html.printing-sheet .wh-statement {
+        margin-top: 7mm;
+        font-size: 9.5pt;
+      }
+      html.printing-sheet .wh-sign-block {
+        margin-top: 6mm;
+        font-size: 9.5pt;
+      }
+      html.printing-sheet .wh-recipient {
+        margin-top: 9mm;
+        font-size: 11pt;
+      }
+      html.printing-sheet .wh-notes {
+        margin-top: 7mm;
+      }
+      html.printing-sheet .wh-notes-body {
+        font-size: 8.5pt;
+        line-height: 1.7;
       }
       #printArea .sheet-table tr,
       #printArea .sheet-consent,
@@ -1609,13 +1902,16 @@
             <div class="btn-row">
               <button type="submit" class="btn btn-primary">가입신청서 제출</button>
               <button type="button" class="btn btn-outline" id="previewSheetBtn">작성 내용 PDF 출력 / 미리보기</button>
-              <a class="btn btn-outline" id="downloadHwpBtn" href="충남교육청통합노조_개인가입신청서.hwp" download="충남교육청통합노조_개인가입신청서.hwp">빈 양식(.hwp) 받기</a>
-              <a class="btn btn-outline" id="downloadPdfBtn" href="충남교육청통합노조_개인가입신청서.pdf" download="충남교육청통합노조_개인가입신청서.pdf" title="가입신청서 빈 양식 (PDF)">빈 양식(PDF) 받기</a>
+              <a class="btn btn-outline" id="downloadHwpBtn" href="충남교육청통합노조_개인가입신청서.hwp" download="충남교육청통합노조_개인가입신청서.hwp">가입신청서 빈 양식(.hwp)</a>
+              <a class="btn btn-outline" id="downloadPdfBtn" href="충남교육청통합노조_개인가입신청서.pdf" download="충남교육청통합노조_개인가입신청서.pdf" title="가입신청서 빈 양식 (PDF)">가입신청서 빈 양식(PDF)</a>
+              <a class="btn btn-outline" id="downloadWithholdingHwpBtn" href="충남교육청통합노조_원천징수동의서.hwp" download="충남교육청통합노조_원천징수동의서.hwp" title="교육지원청 서식 원본 (한글)">원천징수동의서 빈 양식(.hwp)</a>
+              <a class="btn btn-outline" id="downloadWithholdingPdfBtn" href="충남교육청통합노조_원천징수동의서.pdf" download="충남교육청통합노조_원천징수동의서.pdf" title="교육지원청 서식 원본 (PDF)">원천징수동의서 빈 양식(PDF)</a>
               <button type="button" class="btn btn-outline" id="openJoinGuide">안내 상세</button>
             </div>
 
             <p class="btn-row-note">
-              ※ [작성 내용 PDF 출력 / 미리보기]는 온라인 접수 없이 신청서를 먼저 확인하는 기능입니다.
+              ※ [작성 내용 PDF 출력 / 미리보기]는 온라인 접수 없이 서류를 먼저 확인하는 기능입니다.
+              미리보기에서 <strong>가입신청서</strong>와 <strong>원천징수 동의서(교육지원청 서식)</strong>를 각각 또는 2쪽 전체로 PDF 저장할 수 있습니다.
               저장한 PDF는 소속 기관 <strong>급여담당자에게 제출</strong>하면 매월 급여에서 조합비(후원회비) 원천징수 처리에 사용됩니다.
             </p>
           </form>
@@ -1694,7 +1990,7 @@
       },
       join: {
         title: "조합원(후원회) 가입 안내",
-        body: "충청남도교육청통합공무원노동조합은 충남교육청 소속 지방공무원 여러분의 참여를 기다립니다.\n\n• 월 조합비\n- 6급: 월 25,000원\n- 7급: 월 20,000원\n- 8급: 월 15,000원\n- 9급: 월 10,000원\n- 후원회원: 월 30,000원\n\n• 급여 원천징수 안내\n- 조합원·후원회원 모두 매월 급여에서 조합비(후원회비)를 원천징수(공제)합니다.\n- 별도 계좌이체·자동이체는 없습니다.\n- 가입 시 급여 원천징수 동의와 개인정보 수집·이용 동의가 필요합니다.\n\n• 제출 방법\n- 홈페이지에서 작성한 뒤 [PDF 파일 저장]으로 급여담당자 제출용 가입신청서 PDF를 내려받아 소속 기관 급여담당자에게 제출\n- 서명 후 해당 지부장에게 인편으로 전달해도 됩니다.\n- 주소: 충남 논산시 매죽헌로 1665번길 22 충청남도교육청통합공무원노동조합"
+        body: "충청남도교육청통합공무원노동조합은 충남교육청 소속 지방공무원 여러분의 참여를 기다립니다.\n\n• 월 조합비\n- 6급: 월 25,000원\n- 7급: 월 20,000원\n- 8급: 월 15,000원\n- 9급: 월 10,000원\n- 후원회원: 월 30,000원\n\n• 급여 원천징수 안내\n- 조합원·후원회원 모두 매월 급여에서 조합비(후원회비)를 원천징수(공제)합니다.\n- 별도 계좌이체·자동이체는 없습니다.\n- 가입 시 급여 원천징수 동의와 개인정보 수집·이용 동의가 필요합니다.\n\n• 제출 방법\n- 홈페이지에서 작성한 뒤 [작성 내용 PDF 출력 / 미리보기]에서 가입신청서와 원천징수 동의서(교육지원청 서식) PDF를 내려받아 소속 기관 급여담당자에게 제출\n- 서명 후 해당 지부장에게 인편으로 전달해도 됩니다.\n- 주소: 충남 논산시 매죽헌로 1665번길 22 충청남도교육청통합공무원노동조합"
       }
     };
 
@@ -2021,61 +2317,369 @@
       return sheet;
     }
 
-    function printSheet() {
-      const area = document.getElementById("printArea");
-      if (!area) return;
+    function onlyDigits(value) {
+      return String(value == null ? "" : value).replace(/[^0-9]/g, "");
+    }
+
+    function formatAmountKR(value) {
+      const digits = onlyDigits(value);
+      if (!digits) return String(value == null ? "" : value).trim();
+      return Number(digits).toLocaleString("ko-KR");
+    }
+
+    function formatDotDate(value) {
+      const raw = String(value == null ? "" : value).trim();
+      const m = /^(\d{4})[-.\/]?\s?(\d{1,2})[-.\/]?\s?(\d{1,2})\.?$/.exec(raw);
+      if (!m) return raw;
+      return `${m[1]}. ${Number(m[2])}. ${Number(m[3])}.`;
+    }
+
+    function birthFromRrn(rrn) {
+      const m = /^(\d{2})(\d{2})(\d{2})-?(\d)/.exec(String(rrn == null ? "" : rrn).replace(/\s/g, ""));
+      if (!m) return "";
+      const code = m[4];
+      const century = code === "3" || code === "4" || code === "7" || code === "8"
+        ? "20"
+        : (code === "9" || code === "0" ? "18" : "19");
+      return `${century}${m[1]}. ${Number(m[2])}. ${Number(m[3])}.`;
+    }
+
+    /* ---------- 원천징수 동의(신규, 변경, 철회)서 — 교육지원청 공식 서식 ---------- */
+    function buildWithholdingSheet(data) {
+      const sheet = document.createElement("div");
+      sheet.className = "print-sheet wh-sheet";
+      sheet.id = "printWithholdingArea";
+
+      function makeCell(spec) {
+        const el = document.createElement(spec.header ? "th" : "td");
+        if (spec.colspan) el.colSpan = spec.colspan;
+        if (spec.rowspan) el.rowSpan = spec.rowspan;
+        if (spec.cls) el.className = spec.cls;
+        if (spec.strong) {
+          const strong = document.createElement("strong");
+          strong.textContent = spec.text == null ? "" : String(spec.text);
+          el.appendChild(strong);
+        } else if (spec.lines) {
+          spec.lines.forEach((line, index) => {
+            if (index) el.appendChild(document.createElement("br"));
+            el.appendChild(document.createTextNode(line));
+          });
+        } else {
+          el.appendChild(document.createTextNode(spec.text == null ? "" : String(spec.text)));
+        }
+        if (spec.sup) {
+          const sup = document.createElement("sup");
+          sup.textContent = spec.sup;
+          el.appendChild(sup);
+        }
+        return el;
+      }
+
+      const tag = document.createElement("div");
+      tag.className = "wh-doc-tag";
+      tag.textContent = "〈별지 1〉";
+      sheet.appendChild(tag);
+
+      const title = document.createElement("h4");
+      title.className = "wh-title";
+      title.appendChild(document.createTextNode("원천징수 동의(신규, 변경, 철회)서"));
+      const titleSup = document.createElement("sup");
+      titleSup.textContent = "1)";
+      title.appendChild(titleSup);
+      sheet.appendChild(title);
+
+      const isSupporter = data.member_type === "후원회원";
+      const feeLabel = isSupporter ? "후원회비" : "조합비";
+      const birth = data.birth ? formatDotDate(data.birth) : birthFromRrn(data.rrn);
+      const amount = formatAmountKR(data.monthly_fee);
+      const startDate = formatDotDate(data.apply_date);
+      const reason = `노동조합 ${feeLabel} 납부(급여 원천징수) 신청`;
+
+      const table = document.createElement("table");
+      table.className = "wh-table";
+      const colgroup = document.createElement("colgroup");
+      [8, 12, 18, 11, 7, 10, 7, 9, 18].forEach(width => {
+        const col = document.createElement("col");
+        col.style.width = width + "%";
+        colgroup.appendChild(col);
+      });
+      table.appendChild(colgroup);
+
+      /* 1~2행 : 공무원 소속·직급·성명·생년월일 */
+      const infoRow1 = document.createElement("tr");
+      infoRow1.appendChild(makeCell({ text: "공무원", lines: ["공", "무", "원"], rowspan: 2, cls: "wh-vlabel" }));
+      infoRow1.appendChild(makeCell({ text: "소 속", header: true }));
+      infoRow1.appendChild(makeCell({ text: data.org || "", colspan: 2, cls: "wh-value wh-value-l" }));
+      infoRow1.appendChild(makeCell({ text: "직 급", header: true }));
+      infoRow1.appendChild(makeCell({ text: data.grade || "", colspan: 3, cls: "wh-value" }));
+      table.appendChild(infoRow1);
+
+      const infoRow2 = document.createElement("tr");
+      infoRow2.appendChild(makeCell({ text: "성 명", header: true }));
+      infoRow2.appendChild(makeCell({ text: data.name || "", colspan: 2, cls: "wh-value", strong: true }));
+      infoRow2.appendChild(makeCell({ text: "생년월일", header: true }));
+      infoRow2.appendChild(makeCell({ text: birth || "", colspan: 3, cls: "wh-value" }));
+      table.appendChild(infoRow2);
+
+      const gapRow = document.createElement("tr");
+      gapRow.className = "wh-gap";
+      gapRow.appendChild(makeCell({ text: "", colspan: 9 }));
+      table.appendChild(gapRow);
+
+      /* 3~4행 : 원천징수 동의사항 머리글 */
+      const headRow1 = document.createElement("tr");
+      headRow1.className = "wh-main-head";
+      headRow1.appendChild(makeCell({
+        text: "원천징수 동의사항",
+        lines: ["원", "천", "징", "수", "동", "의", "사", "항"],
+        rowspan: 7,
+        cls: "wh-vlabel"
+      }));
+      headRow1.appendChild(makeCell({ text: "구분", sup: "2)", header: true, rowspan: 2 }));
+      headRow1.appendChild(makeCell({ text: "동의사항", sup: "3)", header: true, rowspan: 2 }));
+      headRow1.appendChild(makeCell({ text: "금액(단위 : 원)", header: true, colspan: 2, rowspan: 2 }));
+      headRow1.appendChild(makeCell({ text: "동의기간", sup: "4)", header: true, colspan: 3 }));
+      headRow1.appendChild(makeCell({ text: "동의사유 등", sup: "5)", header: true, rowspan: 2 }));
+      table.appendChild(headRow1);
+
+      const headRow2 = document.createElement("tr");
+      headRow2.className = "wh-main-head";
+      headRow2.appendChild(makeCell({ text: "시작", header: true, colspan: 2 }));
+      headRow2.appendChild(makeCell({ text: "종료", header: true }));
+      table.appendChild(headRow2);
+
+      /* 5~9행 : 동의사항 기재란 (1행 자동 채움, 종료는 서식 규칙상 미기재) */
+      for (let index = 0; index < 5; index += 1) {
+        const row = document.createElement("tr");
+        row.className = "wh-data";
+        if (index === 0) {
+          row.appendChild(makeCell({ text: "신규" }));
+          row.appendChild(makeCell({ text: `${UNION_NAME} ${feeLabel}`, cls: "wh-value wh-value-l" }));
+          row.appendChild(makeCell({ text: amount }));
+          row.appendChild(makeCell({ text: startDate, colspan: 2 }));
+          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: reason, cls: "wh-value wh-value-l" }));
+        } else {
+          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: "", colspan: 2 }));
+          row.appendChild(makeCell({ text: "" }));
+          row.appendChild(makeCell({ text: "" }));
+        }
+        table.appendChild(row);
+      }
+
+      sheet.appendChild(table);
+
+      /* 동의 문구 */
+      const statement = document.createElement("div");
+      statement.className = "wh-statement";
+      const statementLine1 = document.createElement("p");
+      statementLine1.textContent = "본인은 ｢공무원보수규정｣ 제19조의2제1항제5호의 규정에 따라";
+      const statementLine2 = document.createElement("p");
+      statementLine2.textContent = "상기 내역이 매월 본인의 보수에서 원천징수되는 것을 동의(또는 변경, 철회)합니다.";
+      statement.appendChild(statementLine1);
+      statement.appendChild(statementLine2);
+      sheet.appendChild(statement);
+
+      /* 작성일 · 신청인 (인) */
+      const signBlock = document.createElement("div");
+      signBlock.className = "wh-sign-block";
+
+      const dateLine = document.createElement("p");
+      dateLine.textContent = formatKoreanDate(data.apply_date);
+      signBlock.appendChild(dateLine);
+
+      const signerLine = document.createElement("p");
+      signerLine.appendChild(document.createTextNode("신청인  성명  "));
+      const signerName = document.createElement("span");
+      signerName.className = "wh-sign-name";
+      signerName.textContent = data.name || "";
+      signerLine.appendChild(signerName);
+      signerLine.appendChild(document.createTextNode("  "));
+      const seal = document.createElement("span");
+      seal.className = "wh-seal";
+      if (data.signature_data) {
+        const img = document.createElement("img");
+        img.className = "wh-seal-img";
+        img.src = data.signature_data;
+        img.alt = "신청인 자필 서명";
+        seal.appendChild(img);
+      } else {
+        seal.textContent = "( 인 )";
+      }
+      signerLine.appendChild(seal);
+      signBlock.appendChild(signerLine);
+
+      const sealNote = document.createElement("p");
+      sealNote.className = "wh-seal-note";
+      sealNote.textContent = "※ (인)은 자필 서명으로 한다.";
+      signBlock.appendChild(sealNote);
+      sheet.appendChild(signBlock);
+
+      /* 수신처 (지출관이 소속된 기관) */
+      const recipient = document.createElement("p");
+      recipient.className = "wh-recipient";
+      recipient.textContent = `${data.org ? data.org : "○ ○ ○"} 지출관  귀하`;
+      sheet.appendChild(recipient);
+
+      const recipientNote = document.createElement("p");
+      recipientNote.className = "wh-recipient-note";
+      recipientNote.textContent = "※ ○○○은 ｢회계관계 직원 등의 책임에 관한 법률｣ 제2조제1호가목에 따른 지출관이 소속된 기관을 말한다.";
+      sheet.appendChild(recipientNote);
+
+      /* 유의사항 */
+      const notes = document.createElement("div");
+      notes.className = "wh-notes";
+      const notesHead = document.createElement("div");
+      notesHead.className = "wh-notes-head";
+      notesHead.textContent = "유의사항";
+      notes.appendChild(notesHead);
+      const notesBody = document.createElement("div");
+      notesBody.className = "wh-notes-body";
+      [
+        "원천징수 동의(신규, 변경, 철회)서에 원천징수 동의 항목(예 : 상조회비, 동호회비 등)을 모두 기재",
+        "신규 신청, 변경, 철회로 구분하여 작성",
+        "구체적으로 기재 (예 : ○○상조회비)",
+        "종료시점을 미기재할 경우에는 변경, 철회 등 별도 의사표시 전까지 원천징수를 계속 동의한 것으로 봄",
+        "원천징수 동의(또는 변경, 철회)사유를 반드시 기재"
+      ].forEach(line => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        notesBody.appendChild(p);
+      });
+      notes.appendChild(notesBody);
+      sheet.appendChild(notes);
+
+      const paperSize = document.createElement("div");
+      paperSize.className = "wh-paper-size";
+      paperSize.textContent = "210mm×297mm[백상지 80g/㎡]";
+      sheet.appendChild(paperSize);
+
+      return sheet;
+    }
+
+    function printSheet(key) {
       const root = document.documentElement;
+      const which = key === "withholding" ? "print-withholding" : "print-application";
       let cleaned = false;
       const cleanup = () => {
         if (cleaned) return;
         cleaned = true;
-        root.classList.remove("printing-sheet");
+        root.classList.remove("printing-sheet", "print-application", "print-withholding");
         window.removeEventListener("afterprint", cleanup);
       };
-      root.classList.add("printing-sheet");
+      root.classList.add("printing-sheet", which);
       window.addEventListener("afterprint", cleanup);
       setTimeout(() => {
         try {
           window.print();
         } catch (err) {}
-      }, 60);
+      }, 80);
       setTimeout(cleanup, 60000);
     }
 
     function openSheetModal(data, isPreview) {
       startPdfPreload();
-      modalTitle.textContent = isPreview ? "신청서 미리보기 (급여담당자 제출용)" : "완성된 가입신청서 확인";
+      modalTitle.textContent = isPreview ? "신청서 미리보기 (급여담당자 제출용)" : "완성된 신청서 확인";
       modalBody.textContent = "";
-      modalBody.appendChild(buildApplicationSheet(data));
+
+      const panel = backdrop.querySelector(".modal-panel");
+      const sheets = [
+        { key: "application", label: "가입신청서", node: buildApplicationSheet(data) },
+        { key: "withholding", label: "원천징수 동의서", node: buildWithholdingSheet(data) }
+      ];
+
+      const tabs = document.createElement("div");
+      tabs.className = "sheet-tabs";
+      tabs.setAttribute("role", "tablist");
+      tabs.setAttribute("aria-label", "완성 서류 선택");
+
+      const panels = document.createElement("div");
+      panels.className = "sheet-tab-panels";
+
+      const tabButtons = {};
+      let activeKey = "application";
+
+      function setSheetTab(key) {
+        activeKey = key;
+        Object.keys(tabButtons).forEach(name => {
+          const on = name === key;
+          tabButtons[name].classList.toggle("active", on);
+          tabButtons[name].setAttribute("aria-selected", on ? "true" : "false");
+        });
+        panels.querySelectorAll(".sheet-tab-panel").forEach(wrap => {
+          wrap.classList.toggle("active", wrap.dataset.sheet === key);
+        });
+        if (panel) panel.scrollTop = 0;
+      }
+
+      sheets.forEach((def, index) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "sheet-tab" + (index === 0 ? " active" : "");
+        tab.dataset.target = def.key;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", index === 0 ? "true" : "false");
+        tab.textContent = def.label;
+        tab.addEventListener("click", () => setSheetTab(def.key));
+        tabs.appendChild(tab);
+        tabButtons[def.key] = tab;
+
+        const wrap = document.createElement("div");
+        wrap.className = "sheet-tab-panel" + (index === 0 ? " active" : "");
+        wrap.dataset.sheet = def.key;
+        wrap.appendChild(def.node);
+        panels.appendChild(wrap);
+      });
+
+      modalBody.appendChild(tabs);
+      modalBody.appendChild(panels);
 
       const btnWrap = document.createElement("div");
       btnWrap.className = "btn-row";
 
-      const pdfBtn = document.createElement("button");
-      pdfBtn.type = "button";
-      pdfBtn.className = "btn btn-primary";
-      pdfBtn.id = "savePdfBtn";
-      pdfBtn.textContent = "PDF 파일 저장 (급여담당자 제출용)";
-      pdfBtn.addEventListener("click", () => saveSheetPdf(pdfBtn, data.name));
+      const whBtn = document.createElement("button");
+      whBtn.type = "button";
+      whBtn.className = "btn btn-primary";
+      whBtn.id = "saveWithholdingPdfBtn";
+      whBtn.textContent = "원천징수 동의서 PDF 저장";
+      whBtn.addEventListener("click", () => saveSheets(whBtn, data, "withholding"));
+
+      const appBtn = document.createElement("button");
+      appBtn.type = "button";
+      appBtn.className = "btn btn-outline";
+      appBtn.id = "saveApplicationPdfBtn";
+      appBtn.textContent = "가입신청서 PDF 저장";
+      appBtn.addEventListener("click", () => saveSheets(appBtn, data, "application"));
+
+      const bothBtn = document.createElement("button");
+      bothBtn.type = "button";
+      bothBtn.className = "btn btn-outline";
+      bothBtn.id = "saveBothPdfBtn";
+      bothBtn.textContent = "전체 2쪽 PDF 저장";
+      bothBtn.addEventListener("click", () => saveSheets(bothBtn, data, "both"));
 
       const printBtn = document.createElement("button");
       printBtn.type = "button";
       printBtn.className = "btn btn-outline";
       printBtn.id = "printSheetBtn";
-      printBtn.textContent = "인쇄하기";
-      printBtn.addEventListener("click", printSheet);
+      printBtn.textContent = "인쇄하기 (지금 보는 서류)";
+      printBtn.addEventListener("click", () => printSheet(activeKey));
 
-      btnWrap.appendChild(pdfBtn);
+      btnWrap.appendChild(whBtn);
+      btnWrap.appendChild(appBtn);
+      btnWrap.appendChild(bothBtn);
       btnWrap.appendChild(printBtn);
       modalBody.appendChild(btnWrap);
 
       const note = document.createElement("p");
       note.className = "sheet-actions-note";
       note.id = "sheetActionNote";
-      note.textContent = `A4 한 장으로 저장되며 파일명은 ${PDF_FILE_PREFIX}${sanitizeFileName(data.name)}.pdf 입니다. 인쇄 대화상자에서 'PDF로 저장'을 선택해도 됩니다.`;
+      note.textContent = `모두 A4 1장씩 저장됩니다. 파일명은 충남교육청통합노조_원천징수동의서_${sanitizeFileName(data.name)}.pdf, ${PDF_FILE_PREFIX}${sanitizeFileName(data.name)}.pdf 입니다. 인쇄 대화상자에서 'PDF로 저장'을 선택해도 됩니다.`;
       modalBody.appendChild(note);
 
-      const panel = backdrop.querySelector(".modal-panel");
       if (panel) panel.scrollTop = 0;
       backdrop.classList.add("open");
     }
@@ -2156,9 +2760,39 @@
     applyFormEl.addEventListener("pointerdown", startPdfPreload, { once: true });
     applyFormEl.addEventListener("focusin", startPdfPreload, { once: true });
 
-    async function saveSheetPdf(btn, name) {
-      const area = document.getElementById("printArea");
-      if (!area) return;
+    function pdfFileNameFor(mode, name) {
+      const who = sanitizeFileName(name);
+      if (mode === "withholding") return `충남교육청통합노조_원천징수동의서_${who}.pdf`;
+      if (mode === "both") return `충남교육청통합노조_가입신청서+원천징수동의서_${who}.pdf`;
+      return `${PDF_FILE_PREFIX}${who}.pdf`;
+    }
+
+    async function captureSheetElement(el) {
+      const wrap = el.closest ? el.closest(".sheet-tab-panel") : null;
+      const wrapWasHidden = wrap && !wrap.classList.contains("active");
+      if (wrapWasHidden) wrap.classList.add("active");
+      el.classList.add("pdf-capture");
+      try {
+        const captureWidth = Math.ceil(el.getBoundingClientRect().width || 660);
+        const height = Math.ceil(el.getBoundingClientRect().height || el.scrollHeight || 1000);
+        const canvas = await window.html2canvas(el, {
+          backgroundColor: "#ffffff",
+          scale: 2,
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: captureWidth + 40,
+          windowHeight: height + 80
+        });
+        if (!canvas || !canvas.width || !canvas.height) throw new Error("empty-canvas");
+        return canvas;
+      } finally {
+        el.classList.remove("pdf-capture");
+        if (wrapWasHidden) wrap.classList.remove("active");
+      }
+    }
+
+    async function saveSheets(btn, data, mode) {
       const note = document.getElementById("sheetActionNote");
       const originalLabel = btn.textContent;
       const originalNote = note ? note.textContent : "";
@@ -2166,39 +2800,41 @@
       btn.textContent = "PDF 만드는 중...";
       try {
         await ensurePdfLibs();
-        area.classList.add("pdf-capture");
-        const height = Math.ceil(area.getBoundingClientRect().height || area.scrollHeight || 1000);
-        const canvas = await window.html2canvas(area, {
-          backgroundColor: "#ffffff",
-          scale: 2,
-          logging: false,
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: 700,
-          windowHeight: height + 80
-        });
-        if (!canvas || !canvas.width || !canvas.height) throw new Error("empty-canvas");
+        const targets = [];
+        if (mode === "application" || mode === "both") targets.push("printArea");
+        if (mode === "withholding" || mode === "both") targets.push("printWithholdingArea");
 
         const JsPDF = window.jspdf.jsPDF;
         const pdf = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
         const pageWidth = pdf.internal.pageSize.getWidth();
         const pageHeight = pdf.internal.pageSize.getHeight();
         const margin = 10;
-        const maxWidth = pageWidth - margin * 2;
-        const maxHeight = pageHeight - margin * 2;
-        let imgWidth = maxWidth;
-        let imgHeight = (canvas.height / canvas.width) * imgWidth;
-        if (imgHeight > maxHeight) {
-          imgHeight = maxHeight;
-          imgWidth = (canvas.width / canvas.height) * imgHeight;
+
+        let added = 0;
+        for (const id of targets) {
+          const area = document.getElementById(id);
+          if (!area) continue;
+          const canvas = await captureSheetElement(area);
+          if (added > 0) pdf.addPage();
+          const maxWidth = pageWidth - margin * 2;
+          const maxHeight = pageHeight - margin * 2;
+          let imgWidth = maxWidth;
+          let imgHeight = (canvas.height / canvas.width) * imgWidth;
+          if (imgHeight > maxHeight) {
+            imgHeight = maxHeight;
+            imgWidth = (canvas.width / canvas.height) * imgHeight;
+          }
+          const imgX = (pageWidth - imgWidth) / 2;
+          pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", imgX, margin, imgWidth, imgHeight);
+          added += 1;
         }
-        const imgX = (pageWidth - imgWidth) / 2;
-        pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", imgX, margin, imgWidth, imgHeight);
-        pdf.save(`${PDF_FILE_PREFIX}${sanitizeFileName(name)}.pdf`);
+        if (!added) throw new Error("no-sheet");
+
+        pdf.save(pdfFileNameFor(mode, data.name));
 
         if (note) {
           note.classList.remove("err");
-          note.textContent = originalNote;
+          note.textContent = `${originalNote} (방금 저장: ${pdfFileNameFor(mode, data.name)})`;
         }
         btn.textContent = "✓ PDF 저장 완료";
         setTimeout(() => {
@@ -2212,8 +2848,6 @@
           note.classList.add("err");
           note.textContent = "PDF 저장 기능을 불러오지 못했습니다. [인쇄하기]를 누른 뒤 인쇄 대화상자에서 'PDF로 저장'을 선택해 주세요.";
         }
-      } finally {
-        area.classList.remove("pdf-capture");
       }
     }
 
