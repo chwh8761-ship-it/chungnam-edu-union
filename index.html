@@ -1107,6 +1107,7 @@
     table.wh-table {
       width: 100%;
       border-collapse: collapse;
+      table-layout: fixed;
       background: #ffffff;
     }
 
@@ -2409,14 +2410,14 @@
       infoRow1.appendChild(makeCell({ text: "공무원", lines: ["공", "무", "원"], rowspan: 2, cls: "wh-vlabel" }));
       infoRow1.appendChild(makeCell({ text: "소 속", header: true }));
       infoRow1.appendChild(makeCell({ text: data.org || "", colspan: 2, cls: "wh-value wh-value-l" }));
-      infoRow1.appendChild(makeCell({ text: "직 급", header: true }));
+      infoRow1.appendChild(makeCell({ text: "직 급", header: true, colspan: 2 }));
       infoRow1.appendChild(makeCell({ text: data.grade || "", colspan: 3, cls: "wh-value" }));
       table.appendChild(infoRow1);
 
       const infoRow2 = document.createElement("tr");
       infoRow2.appendChild(makeCell({ text: "성 명", header: true }));
       infoRow2.appendChild(makeCell({ text: data.name || "", colspan: 2, cls: "wh-value", strong: true }));
-      infoRow2.appendChild(makeCell({ text: "생년월일", header: true }));
+      infoRow2.appendChild(makeCell({ text: "생년월일", header: true, colspan: 2 }));
       infoRow2.appendChild(makeCell({ text: birth || "", colspan: 3, cls: "wh-value" }));
       table.appendChild(infoRow2);
 
