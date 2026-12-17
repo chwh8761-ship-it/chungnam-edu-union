@@ -1107,7 +1107,6 @@
     table.wh-table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed;
       background: #ffffff;
     }
 
@@ -2398,7 +2397,7 @@
       const table = document.createElement("table");
       table.className = "wh-table";
       const colgroup = document.createElement("colgroup");
-      [8, 12, 18, 11, 7, 10, 7, 9, 18].forEach(width => {
+      [8, 12, 18, 11, 9, 8, 7, 9, 18].forEach(width => {
         const col = document.createElement("col");
         col.style.width = width + "%";
         colgroup.appendChild(col);
