@@ -910,10 +910,13 @@
       text-decoration: underline;
     }
 
+    .sheet-tag-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 3px;
+    }
+
     .sheet-tag {
-      position: absolute;
-      top: 10px;
-      right: 12px;
       padding: 2px 7px;
       border: 1px solid #1b3a7a;
       border-radius: 4px;
@@ -955,8 +958,8 @@
       text-align: center;
     }
 
-    .sheet-table.kv4 th { width: 19%; }
-    .sheet-table.kv4 td { width: 31%; }
+    .sheet-table.kv4 th { width: 22%; }
+    .sheet-table.kv4 td { width: 28%; }
     .sheet-table.kv2 th { width: 24%; }
     .sheet-table.kv2 td { width: 76%; }
 
@@ -1889,10 +1892,13 @@
       sheet.className = "print-sheet";
       sheet.id = "printArea";
 
-      const tag = document.createElement("div");
+      const tagRow = document.createElement("div");
+      tagRow.className = "sheet-tag-row";
+      const tag = document.createElement("span");
       tag.className = "sheet-tag";
       tag.textContent = "급여담당자 제출용";
-      sheet.appendChild(tag);
+      tagRow.appendChild(tag);
+      sheet.appendChild(tagRow);
 
       const title = document.createElement("h4");
       title.textContent = `${UNION_NAME}(후원회) 가입 신청서`;
