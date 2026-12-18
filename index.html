@@ -591,6 +591,36 @@
       line-height: 1.5;
     }
 
+    /* Season Gallery (사계절 교정 풍경) */
+    .gallery-season {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-season figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .gallery-season img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    /* 승인 조합원 화면에서는 소식·과제 카드가 왼쪽 열을 채우므로 사계절 카드를 감춘다 */
+    @media (min-width: 820px) {
+      #memberArea:not(.hidden) ~ #seasons {
+        display: none;
+      }
+    }
+
     @media (prefers-color-scheme: dark) {
       .gallery-quote {
         color: #8fd8a4;
@@ -598,7 +628,8 @@
     }
 
     @media (max-width: 380px) {
-      .gallery-pair {
+      .gallery-pair,
+      .gallery-season {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -1886,6 +1917,28 @@
           <div class="gallery-note">
             <p class="gallery-quote">현장과 함께 여는 내일<span>·</span>소통으로 채우는 행복한 일터</p>
             <p class="gallery-sub">추후 노조 행사·회의 사진이 올라오는 공간입니다.</p>
+          </div>
+        </section>
+
+        <!-- 충남교육의 사계절 · 교정 풍경 (누구나 열람) -->
+        <section id="seasons" class="card">
+          <div class="section-head">
+            <h2 class="section-title"><span class="title-bar"></span>충남교육의 사계절</h2>
+            <span class="section-tag">누구나 열람</span>
+          </div>
+          <div class="gallery-season">
+            <figure>
+              <img src="gallery-4.jpg" alt="벚꽃이 흐드러지게 핀 봄날의 학교 교정" loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="gallery-5.jpg" alt="푸른 녹음이 짙은 여름날의 학교 운동장" loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="gallery-6.jpg" alt="단풍과 은행잎이 물든 가을날의 학교 산책로" loading="lazy" decoding="async">
+            </figure>
+            <figure>
+              <img src="gallery-7.jpg" alt="눈이 소복이 쌓인 겨울날의 학교 교정" loading="lazy" decoding="async">
+            </figure>
           </div>
         </section>
 
