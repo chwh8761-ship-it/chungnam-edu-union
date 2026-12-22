@@ -2014,7 +2014,7 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="applicantBirth">생년월일 (권장)</label>
-                <input type="text" id="applicantBirth" placeholder="예: 1234-56-78" inputmode="numeric">
+                <input type="text" id="applicantBirth" placeholder="예: 2000.01.01" inputmode="decimal">
                 <span class="field-hint">급여담당자 원천징수 처리용</span>
               </div>
               <div class="field">
@@ -2320,7 +2320,7 @@
         grade: applicantGradeInput.value.trim() || selectedGrade,
         monthly_fee: monthlyFeeInput.value.trim(),
         name: document.getElementById("applicantName").value.trim(),
-        birth: document.getElementById("applicantBirth").value.trim(),
+        birth: formatDotDate(document.getElementById("applicantBirth").value),
         org: document.getElementById("applicantOrg").value.trim(),
         phone: formatPhone(document.getElementById("applicantPhone").value),
         rrn: document.getElementById("applicantRrn").value.trim(),
@@ -2408,7 +2408,7 @@
       info.className = "sheet-table kv4";
       info.appendChild(makeSheetRow([
         { header: true, text: "성명" }, { text: data.name, strong: true },
-        { header: true, text: "생년월일" }, { text: data.birth || "미기재" }
+        { header: true, text: "생년월일" }, { text: formatDotDate(data.birth) || "미기재" }
       ]));
       info.appendChild(makeSheetRow([
         { header: true, text: "주민등록번호" },
