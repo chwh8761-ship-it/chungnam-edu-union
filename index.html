@@ -689,6 +689,7 @@
     }
 
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: default; transform: none; }
 
     .btn-primary {
       background: var(--green);
@@ -2177,7 +2178,7 @@
             <div id="formMsg" class="form-msg"></div>
 
             <div class="btn-row">
-              <button type="submit" class="btn btn-primary">가입신청서 제출</button>
+              <button type="submit" class="btn btn-primary" id="applySubmitBtn">가입신청서 제출</button>
               <button type="button" class="btn btn-outline" id="previewSheetBtn">작성 내용 PDF 출력 / 미리보기</button>
               <a class="btn btn-outline" id="downloadHwpBtn" href="충남교육청통합노조_개인가입신청서.hwp" download="충남교육청통합노조_개인가입신청서.hwp">가입신청서 빈 양식(.hwp)</a>
               <a class="btn btn-outline" id="downloadPdfBtn" href="충남교육청통합노조_개인가입신청서.pdf" download="충남교육청통합노조_개인가입신청서.pdf" title="가입신청서 빈 양식 (PDF)">가입신청서 빈 양식(PDF)</a>
@@ -3194,8 +3195,37 @@
     });
     consentPrivacy.addEventListener("change", () => consentPrivacyItem.classList.toggle("missing", !consentPrivacy.checked));
 
-    document.getElementById("applyForm").addEventListener("submit", async (e) => {
+    // 가입신청서 제출 — 더블클릭·연속 제출로 중복 접수되지 않도록 제출 중 즉시 잠금
+    const applySubmitBtn = document.getElementById("applySubmitBtn");
+    const APPLY_SUBMIT_LABEL = applySubmitBtn.textContent;
+    let isSubmitting = false;      // 제출 시작 ~ 응답 도착까지 재진입 차단 (성공 후에는 완료 잠금 유지)
+    let submitSucceeded = false;   // 접수 완료 후 잠금 상태인지
+
+    function resetSubmitState() {
+      isSubmitting = false;
+      submitSucceeded = false;
+      applySubmitBtn.disabled = false;
+      applySubmitBtn.textContent = APPLY_SUBMIT_LABEL;
+    }
+
+    // 접수 완료 뒤 신청 내용을 다시 고치기 시작하면 새 신청으로 보고 잠금을 해제
+    applyFormEl.addEventListener("input", () => {
+      if (submitSucceeded) resetSubmitState();
+    });
+    applyFormEl.addEventListener("click", (e) => {
+      const chip = e.target && e.target.closest ? e.target.closest(".fee-chip") : null;
+      if (chip && submitSucceeded) resetSubmitState();
+    });
+
+    applyFormEl.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmitting) return; // 더블클릭·연속 클릭 등 재진입 즉시 차단
+
+      isSubmitting = true;
+      submitSucceeded = false;
+      applySubmitBtn.disabled = true;
+      applySubmitBtn.textContent = "제출 중...";
+
       const name = document.getElementById("applicantName").value.trim();
       const monthlyFee = monthlyFeeInput.value.trim();
 
@@ -3204,6 +3234,7 @@
 
       if (!name || !monthlyFee) {
         showFormMsg("성명, 월 납입액을 입력해 주세요.", true);
+        resetSubmitState();
         return;
       }
       if (!consentWithhold.checked || !consentPrivacy.checked) {
@@ -3211,6 +3242,7 @@
         if (!consentWithhold.checked) missing.push("급여 원천징수 동의");
         if (!consentPrivacy.checked) missing.push("개인정보 수집·이용 동의");
         showFormMsg("필수 동의 항목(" + missing.join(", ") + ")에 체크해 주세요.", true);
+        resetSubmitState();
         return;
       }
 
@@ -3231,11 +3263,18 @@
           const result = await res.json();
           if (!result || result.ok !== true) throw new Error("submit failed");
           showFormMsg("가입신청서가 접수되었습니다. 위원장 확인·승인 후 조합원 전용 메뉴를 이용하실 수 있습니다.", false);
+          submitSucceeded = true;
+          applySubmitBtn.disabled = true;
+          applySubmitBtn.textContent = "✓ 제출 완료";
         } catch (err) {
           showFormMsg("온라인 접수 중 오류가 발생했습니다. 아래 완성된 신청서를 [PDF 파일 저장]으로 내려받아 소속 기관 급여담당자에게 제출해 주세요.", true);
+          resetSubmitState();
         }
       } else {
         showFormMsg("신청서가 완성되었습니다. 아래 [PDF 파일 저장] 버튼으로 급여담당자 제출용 PDF를 내려받아 소속 기관 급여담당자에게 제출해 주세요. (온라인 자동 접수 기능은 준비 중입니다.)", false);
+        submitSucceeded = true;
+        applySubmitBtn.disabled = true;
+        applySubmitBtn.textContent = "✓ 제출 완료";
       }
 
       openSheetModal(payload, false);
