@@ -1692,6 +1692,95 @@
       font-size: 0.8rem;
     }
 
+    /* 조합원 전용 · 노조 통장 사본 */
+    .bank-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bank-info {
+      display: grid;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .bank-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+    }
+
+    .bank-label {
+      flex: 0 0 62px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .bank-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .bank-account {
+      font-size: 1.06rem;
+      letter-spacing: 0.02em;
+      color: var(--green);
+    }
+
+    .bank-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-msg {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 1em;
+    }
+
+    .copy-msg.err {
+      color: #b3261e;
+    }
+
+    .bank-preview {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .bank-preview a {
+      display: block;
+    }
+
+    .bank-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bank-preview figcaption {
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      line-height: 1.55;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1827,6 +1916,30 @@
             <span id="memberBanner"></span>
             <button type="button" class="btn btn-outline btn-sm" id="memberLogout">승인 해제</button>
           </div>
+
+        <section id="bankbook" class="card bank-card">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2 class="section-title"><span class="title-bar"></span>조합비 원천징수용 노조 통장 사본</h2>
+            <span class="section-tag">승인 조합원 전용</span>
+          </div>
+          <div class="bank-info">
+            <div class="bank-row"><span class="bank-label">은행</span><span class="bank-value">농협은행</span></div>
+            <div class="bank-row"><span class="bank-label">계좌번호</span><span class="bank-value bank-account" id="bankAccountNumber">301-0394-5384-41</span></div>
+            <div class="bank-row"><span class="bank-label">예금주</span><span class="bank-value">충청남도교육청통합공무원노동조합</span></div>
+          </div>
+          <div class="bank-actions">
+            <button type="button" class="btn btn-primary" id="copyAccountBtn">계좌번호 복사</button>
+            <a class="btn btn-outline" href="bankbook-watermark.jpg" download="충남교육청통합노조_통장사본_원천징수제출용.jpg">이미지 저장</a>
+            <a class="btn btn-outline" href="bankbook-watermark.pdf" download="충남교육청통합노조_통장사본_원천징수제출용.pdf">PDF 내려받기</a>
+            <span id="copyAccountMsg" class="copy-msg" role="status" aria-live="polite"></span>
+          </div>
+          <figure class="bank-preview">
+            <a href="bankbook-watermark.jpg" target="_blank" rel="noopener" aria-label="통장 사본 크게 보기">
+              <img src="bankbook-watermark.jpg" alt="조합비 원천징수 제출용 노조 통장 사본 — 농협은행 301-0394-5384-41, 예금주 충청남도교육청통합공무원노동조합" loading="lazy" decoding="async">
+            </a>
+            <figcaption>급여 원천징수 제출용 · ‘급여 원천징수 제출용 · 충남교육청통합노조’ 워터마크를 입힌 사본입니다. 사진을 누르면 크게 볼 수 있습니다.</figcaption>
+          </figure>
+        </section>
 
         <section id="notices" class="card">
           <div class="section-head">
@@ -3201,6 +3314,50 @@
     } catch (err) {}
 
     document.getElementById("memberLogout").addEventListener("click", closeMemberArea);
+
+    // 조합원 전용 · 노조 계좌번호 복사
+    const copyAccountBtn = document.getElementById("copyAccountBtn");
+    const copyAccountMsg = document.getElementById("copyAccountMsg");
+    const bankAccountNumber = document.getElementById("bankAccountNumber");
+    let copyResetTimer = null;
+
+    async function copyAccountNumber() {
+      const account = (bankAccountNumber ? bankAccountNumber.textContent : "").trim();
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(account);
+          copied = true;
+        }
+      } catch (err) {}
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = account;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyAccountBtn.textContent = copied ? "복사됨!" : "복사 실패";
+      copyAccountMsg.textContent = copied ? "계좌번호가 복사되었습니다." : "복사가 되지 않았습니다. 계좌번호를 길게 눌러 직접 복사해 주세요.";
+      copyAccountMsg.className = "copy-msg" + (copied ? "" : " err");
+      copyResetTimer = setTimeout(() => {
+        copyAccountBtn.textContent = "계좌번호 복사";
+        copyAccountMsg.textContent = "";
+        copyAccountMsg.className = "copy-msg";
+      }, 1800);
+    }
+
+    if (copyAccountBtn) {
+      copyAccountBtn.addEventListener("click", copyAccountNumber);
+    }
 
     verifyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
